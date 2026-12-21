@@ -1,18 +1,6 @@
+// 카카오 책 검색 API 대신 미리 저장한 데이터(js/books-data.js)를 쓴다.
 async function fetchBooks(query) {
-    const params = new URLSearchParams({
-        target: "title",
-        query,
-        size: 20
-    });
-    const url = `https://dapi.kakao.com/v3/search/book?${params}`;
-
-    const response = await fetch(url, {
-        method: 'GET',
-        headers: { Authorization: "KakaoAK e7d46386f29140ff8e68d2efe5d8b802" }
-    });
-
-    if (!response.ok) throw new Error(`HTTP 오류: ${response.status}`);
-    return response.json();
+    return { documents: BOOKS[query].slice(0, 20) };
 }
 
 // 섹션별 swiper 클래스, 페이지네이션 셀렉터를 매핑

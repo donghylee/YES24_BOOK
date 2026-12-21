@@ -1,23 +1,6 @@
+// 카카오 책 검색 API 대신 미리 저장한 데이터(js/books-data.js)를 쓴다. API 키를 공개 저장소에 두지 않기 위해서.
 async function fetchBooks(query) {
-    const params = new URLSearchParams({
-        target: "title",
-        query,
-        size: 4
-    });
-    const url = `https://dapi.kakao.com/v3/search/book?${params}`;
-
-    const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-            Authorization: "KakaoAK e7d46386f29140ff8e68d2efe5d8b802"
-        }
-    });
-
-    if (!response.ok) {
-        throw new Error(`HTTP 오류: ${response.status}`);
-    }
-
-    return response.json();
+    return { documents: BOOKS[query].slice(0, 4) };
 }
 
 async function bookData() {
@@ -87,20 +70,7 @@ bookData();
 
 
 async function fetchBooks(query) {
-    const params = new URLSearchParams({
-        target: "title",
-        query,
-        size: 15 // 원하는 개수만큼 넉넉히 받아옴
-    });
-    const url = `https://dapi.kakao.com/v3/search/book?${params}`;
-
-    const response = await fetch(url, {
-        method: 'GET',
-        headers: { Authorization: "KakaoAK e7d46386f29140ff8e68d2efe5d8b802" }
-    });
-
-    if (!response.ok) throw new Error(`HTTP 오류: ${response.status}`);
-    return response.json();
+    return { documents: BOOKS[query].slice(0, 15) }; // 원하는 개수만큼 넉넉히 가져옴
 }
 
 async function pickBooksInit() {
